@@ -910,9 +910,9 @@ function submit(){
 function boardText(){
   if(!STATE) return '';
   var t='['+STATE.title+' Day '+STATE.day+']\n';
-  STATE.active.forEach(function(m,i){ t+=(i+1)+'.'+m.name+':'+(m.done?m.mark:'')+'\n'; });
+  STATE.active.forEach(function(m,i){ t+=(i+1)+'.'+m.name+':'+(m.away?m.away:(m.done?m.mark:''))+'\n'; });
   t+='━━━━━━━━━━\n';
-  STATE.waiting.forEach(function(m){ var st=(m.streak||0)+(m.done?1:0); t+=m.name+':'+(m.done?st:'')+'\n'; });
+  STATE.waiting.forEach(function(m){ var st=(m.streak||0)+(m.done?1:0); t+=m.name+':'+(m.away?m.away:(m.done?st:''))+'\n'; });
   return t.trim();
 }
 function myTenkoaText(){
